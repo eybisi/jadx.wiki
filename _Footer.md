@@ -1,0 +1,1 @@
+[Return to readme](https://github.com/skylot/jadx#jadx)
