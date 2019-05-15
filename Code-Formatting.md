@@ -17,3 +17,10 @@ gradle spotlessApply
 gradle check -x test
 ```
 Then fix all issue and run these command again until all checks passed.
+
+# Windows and git autocrlf=true
+
+Applying `gradle spotlessApply` will rewrite all source files to the line ending `LF`. 
+Therefore it is strongly recommended **not to check out jadx with active git configuration `autocrlf=true` - instead set the git configuration to e.g. `input`:
+
+    git config autocrlf=input
