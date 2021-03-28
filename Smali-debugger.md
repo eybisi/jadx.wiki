@@ -1,11 +1,5 @@
 ### Smali debugger support in jadx-gui
 
-For debugging, you must have:
-1. 	`adb`
-2. 	a debuggable app, or a rooted device/emulator that can make apps debuggable.
-
-Debugger will search ANDROID_HOME and PATH to look for `adb`.
-
 **Features:**
 
 - single step
@@ -20,6 +14,14 @@ Debugger will search ANDROID_HOME and PATH to look for `adb`.
 - `F8` step over
 - `Shift + F8` step out
 - `F9` run
+
+For debugging, you must have:
+1. 	`adb`
+2. 	a debuggable app, or a rooted device/emulator that can make apps debuggable.
+
+Debugger will search ANDROID_HOME and PATH to look for `adb`.
+
+Be aware: Android Studio can interference with jadx debugger, so it is better to close it before attaching to process in jadx.
 
 **Usage:**
 
