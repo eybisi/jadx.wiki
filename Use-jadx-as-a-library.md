@@ -1,7 +1,7 @@
-From version `1.3.1` jadx artifacts available on maven central repository ([list](https://search.maven.org/search?q=jadx)).
+From version `1.3.1` jadx artifacts available on maven central repository ([list](https://search.maven.org/search?q=jadx)).  
 
 ### Include in project
-1. Add main `jadx-core` dependency (`io.github.skylot:jadx-core`) 
+1. Add main `jadx-core` dependency (`io.github.skylot:jadx-core`). Latest version: ![Maven Central](https://img.shields.io/maven-central/v/io.github.skylot/jadx-core)
 2. Add `google()` repository to load `aapt` dependency (will be fixed in the future)
 3. Add one or several input plugins:
 - `jadx-dex-input` - allows reading dex files and all wrappers (apk, etc)
