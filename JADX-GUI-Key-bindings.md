@@ -39,3 +39,4 @@
 ### Other useful action
 - <kbd>CTRL</kbd> + <kbd>C</kbd> in editor will copy highlighted word under caret without selection
 - <kbd>CTRL</kbd> + <kbd>C</kbd> in search window will copy selected node string (first column)
+- <kbd>CTRL</kbd> + <kbd>+/-</kbd> or <kbd>CTRL</kbd> + <kbd>Mouse Wheel Up/Down</kbd> to change font size
