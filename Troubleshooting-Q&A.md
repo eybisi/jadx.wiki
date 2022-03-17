@@ -24,7 +24,11 @@ Possible options when Jadx is running out of RAM:
 
 ### Reduce processing threads count (`-j` option in CLI)
 
-Before starting the decompilation open in Jadx the **Preferences** dialog (menu **File**). Open the **Excluded packages** editor and add packages you want to exclude from decompiling. The more classes you exclude the more you save.
+### Exclude not needed packages
+- Before starting the decompilation open in Jadx the **Preferences** dialog (menu **File**). Open the **Excluded packages** editor and add packages you want to exclude from decompiling
+- Also, you can use right click menu in packages tree to exclude a single package or open dialog to mark all not needed packages
+
+The more classes you exclude, the more memory you save.
 
 Common packages you can exclude: `android.support` `android.arch`
 
