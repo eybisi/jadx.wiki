@@ -1,4 +1,13 @@
-## Decompilation issues:
+## Table of content
+- [Decompilation issues](#decompilation-issues-)
+- [Out of memory problems](#out-of-memory-problems-)
+- [Others](#others)
+
+***
+
+
+
+## Decompilation issues
 
 Jadx can't decompile 100% of code, so error can occur:
 
@@ -18,7 +27,7 @@ To open/view these files, you can use one of GraphViz apps from [here](https://g
 
 ***
 
-## Out of memory problems:
+## Out of memory problems
 
 Possible options when Jadx is running out of RAM:
 
@@ -61,3 +70,8 @@ Example:
 - High CPU usage of jadx-gui in background on macOS (possible issue in JVM check issues [#1000](https://github.com/skylot/jadx/issues/1000) and [#1413](https://github.com/skylot/jadx/issues/1413)):  
    * Disable memory usage bar: `View`->`Show memory usage bar` 
    * Update JRE to the latest version
+
+- Rendering issues in `jadx-gui`:
+   * Try the latest java version:
+     * Use release bundle with included JRE: `jadx-gui-***-with-jre-win.zip`
+     * Or download latest JRE from [oracle.com](https://www.oracle.com/java/technologies/downloads/#jdk17-windows=)
