@@ -51,3 +51,9 @@ jadxArgs.setCodeWriterProvider(SimpleCodeWriter::new);
 ```java
 jadxArgs.setCodeCache(new NoOpCodeCache());
 ```
+
+### Additional information
+
+Now jadx API allows access to internal nodes like: `ClassNode`, `MethodNode`, `FieldNode`, if possible don't use these classes as they can be changed without notice.
+
+If you really need access to internal data, check issue [#1482](https://github.com/skylot/jadx/issues/1482) for a possible workaround.
