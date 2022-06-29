@@ -41,6 +41,13 @@ The more classes you exclude, the more memory you save.
 
 Common packages you can exclude: `android.support` `android.arch`
 
+
+#### Switch to disk code cache in jadx-gui:
+
+Since version 1.4.0 `jadx-gui` have option to store decompilation result on disk.  
+Switch option `Code cache mode` to `DISK` (will use minimum memory).
+
+
 #### Assign more RAM (e.g. 6GB) to Jadx:
 
 - Using the Jadx command-line version (Linux, Windows, ...)
