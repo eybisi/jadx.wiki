@@ -52,8 +52,14 @@ jadxArgs.setCodeWriterProvider(SimpleCodeWriter::new);
 jadxArgs.setCodeCache(new NoOpCodeCache());
 ```
 
+### Use on Android
+
+Please note that jadx library not really suited for use on Android, and it may not work on Android API < 26, check [discussion](https://github.com/skylot/jadx/pull/1255#issuecomment-1138169103).
+
 ### Additional information
 
 Now jadx API allows access to internal nodes like: `ClassNode`, `MethodNode`, `FieldNode`, if possible don't use these classes as they can be changed without notice.
 
 If you really need access to internal data, check issue [#1482](https://github.com/skylot/jadx/issues/1482) for a possible workaround.
+
+
