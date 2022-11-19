@@ -35,6 +35,8 @@ Be aware: Android Studio can interference with jadx debugger, so it is better to
 
 3. Debugging:
 
+Note: breakpoints and current debug position highlight works only in smali viewer in `Show dalvik bytecode` mode, this mode should be activated automatically, if not, you need to enable it from right-click popup menu in smali view.
+
 ![debugger_present_debug2](https://user-images.githubusercontent.com/66319139/111583140-e8a89900-87f6-11eb-828e-07aec85786bc.gif)
 
 
