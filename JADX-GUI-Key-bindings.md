@@ -30,6 +30,7 @@
 | Sync with editor        | <kbd>CTRL</kbd> + <kbd>T</kbd>    | 
 | Copy as Frida snippet   | <kbd>F</kbd>    | 
 | Copy as Xposed snippet  | <kbd>Y</kbd>    | 
+| Close tab               | <kbd>CTRL</kbd> + <kbd>W</kbd>, Mouse-Middle-Click    | 
 
 \* Identifiers available for navigation will be highlighted on mouse hover or underlined on <kbd>CTRL</kbd> hold.
 
