@@ -1,33 +1,39 @@
 ## Table of content
-- [Decompilation issues](#decompilation-issues-)
-- [Out of memory problems](#out-of-memory-problems-)
+- [Decompilation issues](#decompilation-issues)
+- [Out of memory problems](#out-of-memory-problems)
 - [Others](#others)
 
 ***
 
 
 
-## Decompilation issues
+# Decompilation issues
 
 Jadx can't decompile 100% of code, so error can occur:
 
-1. `/* Code decompiled incorrectly, please refer to instructions dump */`  
+### Code decompiled incorrectly, please refer to instructions dump 
 In most cases, this mean that jadx can't restore code structure (correctly move instructions to blocks like `if`, `for`, etc.).  
 Anyway, it is possible to view partially correct code by enabling option `Show inconsistent code` (`--show-bad-code` in jadx-cli).  
 But be careful and always check this code with Smali of CFG dump (see below)
 
-1. `// Method dump skipped, instructions count: ...`  
+### Method dump skipped 
 Fallback dump is skipped for large methods, if you really want to view that dump change `Code comments level` (`--comments-level`) to `debug`.
 
-1. Decompiled code is incorrect  
+### Decompiled code is incorrect  
 If jadx is failed to correctly decompile - only way to check method code is to dump method control flow graph (CFG).  
 For that enable `Generate methods CFG graphs`(`--cfg`) and/or more verbose fallback graph with `Generate RAW CFG grapths`(`--raw-cfg`).  
 This will dump `.dot` file for every decompiled method in the current working dir with your file input name.  
 To open/view these files, you can use one of GraphViz apps from [here](https://graphviz.org/resources/#graphical-interfaces).
 
+### Some classes are missing
+Jadx can rename or inline classes to make code correct or closer to original. If such changes are not needed, here available options:
+- uncheck `Enable deobfuscation` (in jadx-cli disabled by default)
+- uncheck all `Rename identifiers` flags (`--rename-flags none` in jadx-cli)
+- disable inlining: uncheck `Inline anonymous classes` (`--no-inline-anonymous`), also uncheck `Inline methods` (`--no-inline-methods`)
+
 ***
 
-## Out of memory problems
+# Out of memory problems
 
 Possible options when Jadx is running out of RAM:
 
@@ -72,7 +78,7 @@ Example:
 
 ***
 
-## Others
+# Others
 
 - High CPU usage of jadx-gui in background on macOS (possible issue in JVM check issues [#1000](https://github.com/skylot/jadx/issues/1000) and [#1413](https://github.com/skylot/jadx/issues/1413)):  
    * Disable memory usage bar: `View`->`Show memory usage bar` 
