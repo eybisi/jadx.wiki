@@ -30,6 +30,7 @@ Jadx can rename or inline classes to make code correct or closer to original. If
 - uncheck `Enable deobfuscation` (in jadx-cli disabled by default)
 - uncheck all `Rename identifiers` flags (`--rename-flags none` in jadx-cli)
 - disable inlining: uncheck `Inline anonymous classes` (`--no-inline-anonymous`), also uncheck `Inline methods` (`--no-inline-methods`)
+- uncheck `Move inner classes into parent` (`--no-move-inner-classes`)
 
 ***
 
