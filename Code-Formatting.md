@@ -13,14 +13,7 @@ Config located in `config/checkstyle` folder. Many IDEs have plugins to run chec
 All these checks can be executed with `gradle check -x test` and also will be executed on build (`gradle build`).
 So before pushing commit anyone can run:
 ```bash
-gradle spotlessApply
-gradle check -x test
+./gradlew spotlessApply
+./gradlew check -x test
 ```
 Then fix all issue and run these command again until all checks passed.
-
-# Windows and git autocrlf=true
-
-Applying `gradle spotlessApply` will rewrite all source files to the line ending `LF`. 
-Therefore it is strongly recommended **not to check out jadx with active git configuration `autocrlf=true`** - instead set the git configuration to e.g. `input`:
-
-    git config core.autocrlf input
