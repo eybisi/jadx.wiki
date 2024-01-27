@@ -1,13 +1,13 @@
-### Smali debugger support in jadx-gui
+# Smali debugger support in jadx-gui
 
-**Features:**
+### Features
 
 - single step
 - set breakpoint
 - modify register value
 - modify fields of object
 
-**Shortcuts:**
+### Shortcuts
 
 - `F2` set/remove breakpoint
 - `F7` step into
@@ -21,9 +21,11 @@ For debugging, you must have:
 
 Debugger will search ANDROID_HOME and PATH to look for `adb`.
 
-Be aware: Android Studio can interference with jadx debugger, so it is better to close it before attaching to process in jadx.
+> [!WARNING]
+> Android Studio can interfere with jadx debugger, so it is better to close it before attaching to process in jadx.
 
-**Usage:**
+
+### Usage
 
 1. Setting up an app to debug:
 
@@ -35,10 +37,10 @@ Be aware: Android Studio can interference with jadx debugger, so it is better to
 
 3. Debugging:
 
-Note: breakpoints and current debug position highlight works only in smali viewer in `Show dalvik bytecode` mode, this mode should be activated automatically, if not, you need to enable it from right-click popup menu in smali view.
+> [!NOTE]
+> Breakpoints and current debug position highlight works only in smali viewer in `Show dalvik bytecode` mode.  
+> This mode should be activated automatically, if not, you need to enable it from right-click popup menu in smali view.
 
 ![debugger_present_debug2](https://user-images.githubusercontent.com/66319139/111583140-e8a89900-87f6-11eb-828e-07aec85786bc.gif)
 
-
-	
 
