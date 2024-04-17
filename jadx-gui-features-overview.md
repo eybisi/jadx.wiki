@@ -1,4 +1,4 @@
-## Usefull features in action 
+## Useful features in action 
 
 ### Goto declaration
 Jump to class, method or field declaration

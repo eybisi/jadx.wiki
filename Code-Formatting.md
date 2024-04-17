@@ -6,7 +6,7 @@ Here I will give only short description to get started:
 For format code spotless use Eclipse formatter using config located in `config/code-formatter`. 
 In Eclipse these files can be just imported.
  In Idea [Eclipse formatter plugin](https://github.com/krasa/EclipseCodeFormatter#instructions) can be used. 
-Also, all code can be reformated with: `gradle spotlessApply`
+Also, all code can be reformatted with: `gradle spotlessApply`
 - checkstyle - check other code style issues like unused imports, bad naming, etc.
 Config located in `config/checkstyle` folder. Many IDEs have plugins to run checkstyle on the fly.
 
