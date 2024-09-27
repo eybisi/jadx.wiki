@@ -61,8 +61,7 @@ check [discussion](https://github.com/skylot/jadx/pull/1255#issuecomment-1138169
 
 ### Using the latest unstable build
 
-To use the latest unstable build,
-as requested in [issue #2106](https://github.com/skylot/jadx/issues/2106), add the following dependencies:
+Add maven snapshot repository and use latest snapshot version (check [this](https://s01.oss.sonatype.org/content/repositories/snapshots/io/github/skylot/) directory for all artifacts):
 ```kotlin
 // build.gradle.kts
 
@@ -71,22 +70,19 @@ repositories {
 }
 
 dependencies {
-    implementation("io.github.skylot:jadx-core:1.5.0-SNAPSHOT") {
+    implementation("io.github.skylot:jadx-core:1.5.1-SNAPSHOT") {
         isChanging = true
     }
-    implementation("io.github.skylot:jadx-dex-input:1.5.0-SNAPSHOT") {
+    implementation("io.github.skylot:jadx-dex-input:1.5.1-SNAPSHOT") {
         isChanging = true
     }
-    implementation("io.github.skylot:jadx-java-input:1.5.0-SNAPSHOT") {
+    implementation("io.github.skylot:jadx-java-input:1.5.1-SNAPSHOT") {
         isChanging = true
     }
-    implementation("io.github.skylot:jadx-java-convert:1.5.0-SNAPSHOT") {
+    implementation("io.github.skylot:jadx-smali-input:1.5.1-SNAPSHOT") {
         isChanging = true
     }
-    implementation("io.github.skylot:jadx-smali-input:1.5.0-SNAPSHOT") {
-        isChanging = true
-    }
-    implementation("io.github.skylot:jadx-raung-input:1.5.0-SNAPSHOT") {
+    implementation("io.github.skylot:jadx-kotlin-metadata:1.5.1-SNAPSHOT") {
         isChanging = true
     }
 }
@@ -94,6 +90,6 @@ dependencies {
 
 ### Additional information
 
-Now jadx API allows access to internal nodes like: `ClassNode`, `MethodNode`, `FieldNode`, if possible don't use these classes as they can be changed without notice.
+Some data available during decompilation only inside jadx passes.
 
-If you really need access to internal data, check issue [#1482](https://github.com/skylot/jadx/issues/1482) for a possible workaround.
+Register your pass using `JadxDecompiler.addCustomPass(JadxPass)` or create your [jadx plugin](https://github.com/skylot/jadx/wiki/Jadx-plugins-guide).
