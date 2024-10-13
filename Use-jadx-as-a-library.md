@@ -55,9 +55,17 @@ for (JavaClass cls : jadx.getClasses()) {
 
 ### Use on Android
 
-Please note that jadx library is not suited for use on Android,
-and it may not work on Android API < 26,
-check [discussion](https://github.com/skylot/jadx/pull/1255#issuecomment-1138169103).
+Please note that jadx library is not suited for use on Android, because of limited memory and CPU, also it may not work on Android API < 26.
+
+Example Android app with jadx: https://github.com/jadx-decompiler/jadx-lib-android-example
+
+
+### Additional information
+
+Some data available during decompilation only inside jadx passes.
+
+Register your pass using `JadxDecompiler.addCustomPass(JadxPass)` or create your [jadx plugin](https://github.com/skylot/jadx/wiki/Jadx-plugins-guide).
+
 
 ### Using the latest unstable build
 
@@ -87,9 +95,3 @@ dependencies {
     }
 }
 ```
-
-### Additional information
-
-Some data available during decompilation only inside jadx passes.
-
-Register your pass using `JadxDecompiler.addCustomPass(JadxPass)` or create your [jadx plugin](https://github.com/skylot/jadx/wiki/Jadx-plugins-guide).
