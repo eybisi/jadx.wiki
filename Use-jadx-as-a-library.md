@@ -59,6 +59,8 @@ Please note that jadx library is not suited for use on Android, because of limit
 
 Example Android app with jadx: https://github.com/jadx-decompiler/jadx-lib-android-example
 
+If Android API 21+ is required, check this fork: https://github.com/developer-krushna/jadx-android-api21
+
 
 ### Additional information
 
