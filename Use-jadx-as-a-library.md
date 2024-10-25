@@ -53,6 +53,33 @@ for (JavaClass cls : jadx.getClasses()) {
    jadxArgs.setCodeCache(new NoOpCodeCache());
    ```
 
+
+### Custom directories
+
+In `1.5.1-SNAPSHOT` version it is possible to set custom directories for temp, cache and config.
+Cache and config now used mostly for plugins, so depending on your setup might be not needed.
+
+By default, all directories located in system temp directory.
+To change that, add code like this:
+```java
+jadxArgs.setFilesGetter(new IJadxFilesGetter() {
+	@Override
+	public Path getConfigDir() {
+		return Path.of("config");
+	}
+
+	@Override
+	public Path getCacheDir() {
+		return Path.of("cache");
+	}
+
+	@Override
+	public Path getTempDir() {
+		return Path.of("temp");
+	}
+});
+```
+
 ### Use on Android
 
 Please note that jadx library is not suited for use on Android, because of limited memory and CPU, also it may not work on Android API < 26.
