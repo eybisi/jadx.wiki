@@ -1,4 +1,4 @@
-From version `1.3.1` jadx artifacts available on maven central repository ([list](https://search.maven.org/search?q=jadx)).  
+Jadx artifacts available on maven central repository ([list](https://search.maven.org/search?q=jadx)).  
 
 ### Include in project
 1. Add main `jadx-core` dependency (`io.github.skylot:jadx-core`).  
@@ -34,7 +34,7 @@ public class App {
     }
 }
 ```
-Instead `jadx.save()` you can iterate over classes to access necessary info:
+Instead of `jadx.save()` you can iterate over classes to access necessary info:
 ```java
 for (JavaClass cls : jadx.getClasses()) {
     for (JavaMethod mth : cls.getMethods()) {
@@ -56,7 +56,7 @@ for (JavaClass cls : jadx.getClasses()) {
 
 ### Custom directories
 
-In `1.5.1-SNAPSHOT` version it is possible to set custom directories for temp, cache and config.
+From `1.5.1` version it is possible to set custom directories for temp, cache and config.
 Cache and config now used mostly for plugins, so depending on your setup might be not needed.
 
 By default, all directories located in system temp directory.
@@ -107,19 +107,19 @@ repositories {
 }
 
 dependencies {
-    implementation("io.github.skylot:jadx-core:1.5.1-SNAPSHOT") {
+    implementation("io.github.skylot:jadx-core:1.5.2-SNAPSHOT") {
         isChanging = true
     }
-    implementation("io.github.skylot:jadx-dex-input:1.5.1-SNAPSHOT") {
+    implementation("io.github.skylot:jadx-dex-input:1.5.2-SNAPSHOT") {
         isChanging = true
     }
-    implementation("io.github.skylot:jadx-java-input:1.5.1-SNAPSHOT") {
+    implementation("io.github.skylot:jadx-java-input:1.5.2-SNAPSHOT") {
         isChanging = true
     }
-    implementation("io.github.skylot:jadx-smali-input:1.5.1-SNAPSHOT") {
+    implementation("io.github.skylot:jadx-smali-input:1.5.2-SNAPSHOT") {
         isChanging = true
     }
-    implementation("io.github.skylot:jadx-kotlin-metadata:1.5.1-SNAPSHOT") {
+    implementation("io.github.skylot:jadx-kotlin-metadata:1.5.2-SNAPSHOT") {
         isChanging = true
     }
 }
