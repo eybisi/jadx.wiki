@@ -33,6 +33,17 @@ Jadx can rename or inline classes to make code correct or closer to original. If
 - uncheck `Move inner classes into parent` (`--no-move-inner-classes`)
 
 ***
+# Loading issues
+
+### Bad dex file checksum
+```
+ERROR: Failed to read zip entry: classes.dex
+jadx.plugins.input.dex.DexException: Bad dex file checksum: 0xcf6cae6c, expected: 0x1b5d3bf0, file: classes.dex
+```
+Some packers tamper dex checksum, try to disable verification in `Preferences -> Plugins -> Dex Input -> verify dex file checksum`
+
+
+***
 
 # Out of memory problems
 
