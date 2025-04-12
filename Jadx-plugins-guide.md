@@ -11,6 +11,16 @@ Jadx plugins system allows customizing decompilation process to:
 Complete code for simple plugin can be found here: https://github.com/jadx-decompiler/jadx-example-plugin
 
 
+### Dependencies
+
+To be able to use jadx API you need to add `jadx-core` dependency:
+```kotlin
+compileOnly("io.github.skylot:jadx-core:1.5.1")
+```
+It is suggested to add it as a `compile` dependency to reduce plugin size,
+because at runtime `jadx-core` will be used from jadx classpath
+
+
 ### Creating jadx plugin
 
 Plugin main class should implement `jadx.api.plugins.JadxPlugin` interface and fill some information about plugin:
@@ -24,7 +34,12 @@ public class JadxExamplePlugin implements JadxPlugin {
 
 	@Override
 	public JadxPluginInfo getPluginInfo() {
-		return new JadxPluginInfo(PLUGIN_ID, "Jadx example plugin", "Add jadx watermark comment to every class");
+		return JadxPluginInfoBuilder.pluginId(PLUGIN_ID)
+				.name("Jadx example plugin")
+				.description("Add jadx watermark comment to every class")
+				.homepage("https://github.com/jadx-decompiler/jadx-example-plugin")
+				.requiredJadxVersion("1.5.1, r2333")
+				.build();
 	}
 
 	@Override
@@ -35,16 +50,6 @@ public class JadxExamplePlugin implements JadxPlugin {
 ```
 Next, to be able to auto discover plugin, you need to add `resources/META-INF/services/jadx.api.plugins.JadxPlugin` file
 with full name of your plugin class
-
-
-### Dependencies
-
-To be able to use jadx API you need to add `jadx-core` dependency:
-```kotlin
-compileOnly("io.github.skylot:jadx-core:1.5.0")
-```
-It is suggested to add it as a `compile` dependency to reduce plugin size,
-because at runtime `jadx-core` will be used from jadx classpath
 
 
 ### Test and install
@@ -64,8 +69,20 @@ Plugins from this list are shown in:
 - jadx-gui: open `Preferences` go to `Plugins` section, check plugins in `Available` list
 
 > [!NOTE]
-> Now plugins can be published only using GitHub release artifacts,
+> Now plugins can be published only using GitHub release artifacts (see 'Github release' section below),
 > check a full list of supported methods [here](https://github.com/skylot/jadx/blob/master/jadx-plugins-tools/src/main/java/jadx/plugins/tools/resolvers/README.md).
+
+### Github release
+
+To use Github releases and install plugin by `locationId`:
+- jadx-cli: `jadx plugins --install "github:<owner>:<plugin repo>"`
+- jadx-gui:  open `Preferences` go to `Plugins` section -> `Install plugin` button
+
+Prepare Github release with plugin artifact using name in format `<repo name>-<version>.jar`.
+Here `<version>` will be used as a version of plugin and shown in UI, version format is not verified, but common smantic versioning is preferred: `<major>.<minor>.<patch>`.
+Full example: `jadx-example-plugin-0.1.1.jar`
+
+Before sharing result `locationId` make sure to check if jadx can correctly install plugin using methods mentioned above. 
 
 
 ### Plugins API
@@ -76,6 +93,7 @@ interface which available in plugin `init` method.
 Useful method:
 - `addPass` - jadx pass is a common way to insert custom logic into decompilation pipeline
 - `registerOptions` - allows plugin to add custom options, such options will be available from jadx-cli and jadx-gui
-- `getGuiContext` - if plugin used inside jadx-gui this method will return [JadxGuiContext](https://github.com/skylot/jadx/blob/master/jadx-core/src/main/java/jadx/api/plugins/gui/JadxGuiContext.java) to customize UI
+- `getGuiContext` - if plugin used inside jadx-gui this method will return [JadxGuiContext](https://github.com/skylot/jadx/blob/master/jadx-core/src/main/java/jadx/api/plugins/gui/JadxGuiContext.java) to customize UI.
+> [!WARNING]
+> Make sure to check if `getGuiContext` returns not null before use, because it **will be null** in `jadx-cli` and in `jadx-gui` to collect plugin options for preferences 
 
-[//]: # (For detail on jadx decompilation stages, check ['How jadx works']&#40;/How-jadx-works.md&#41; page.)
